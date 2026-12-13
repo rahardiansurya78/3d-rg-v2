@@ -49,7 +49,7 @@ langkah 0, lalu disimpan di luar repo.
    - ffmpeg
    - Python 3 dengan `numpy` dan `opencv-python`
    - `npm install` di `templates/toy-short/` (Remotion 4.0.242, three 0.169)
-   - Font Luckiest Guy di `public/fonts/` (tidak ikut repo)
+   - Font Luckiest Guy sudah ikut di `templates/toy-short/public/fonts/` (Apache 2.0, Astigmatic)
 3. Di Claude Code, minta: *"bikin serial animasi figur mainan 3D"*.
 
 ## Catatan
