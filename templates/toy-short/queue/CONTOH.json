@@ -1,0 +1,7 @@
+{ "jobs": [
+  { "kind": "render", "comp": "WK-V01-E02-P1", "out": "out/V01/WK-V01-E02-P1.mp4", "audio": "audio/V01/WK-V01-E02-P1-mix.wav", "qa": true },
+  { "kind": "render", "comp": "WK-V01-E02-P2", "out": "out/V01/WK-V01-E02-P2.mp4", "audio": "audio/V01/WK-V01-E02-P2-mix.wav", "qa": true },
+  { "kind": "render", "comp": "WK-V01-E02-P3", "out": "out/V01/WK-V01-E02-P3.mp4", "audio": "audio/V01/WK-V01-E02-P3-mix.wav", "qa": true },
+  { "kind": "episode", "spec": "out/V01/WK-V01-E02.episode.json", "out": "out/V01/WK-V01-E02.mp4" },
+  { "kind": "render", "comp": "WK-V01-E02-W", "out": "out/V01/WK-V01-E02-W.mp4", "audio": "audio/V01/WK-V01-E02-W-mix.wav", "qa": false }
+] }

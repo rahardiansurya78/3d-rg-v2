@@ -1,0 +1,14 @@
+{
+  "dur": 6.0,
+  "out": "../out/audio/TES-LEDAKAN",
+  "lines": [],
+  "sfx": [
+    {"file": "lib/ledakan/amb.wav", "at": 0.0, "gain_db": -12},
+    {"file": "lib/ledakan/hiss.wav", "at": 0.25, "gain_db": -6},
+    {"file": "lib/ledakan/rattle.wav", "at": 0.6, "gain_db": -3},
+    {"file": "lib/ledakan/boom.wav", "at": 2.6, "gain_db": 4},
+    {"file": "lib/ledakan/clang.wav", "at": 3.37, "gain_db": -1},
+    {"file": "lib/ledakan/flicker.wav", "at": 3.47, "gain_db": -6},
+    {"file": "lib/ledakan/bulb.wav", "at": 3.72, "gain_db": -4}
+  ]
+}

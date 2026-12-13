@@ -1,0 +1,202 @@
+{
+ "id": "TES-KAMERA",
+ "fps": 30,
+ "dur": 5.0,
+ "scene": "warung",
+ "words": "../out/audio/TES-V01-E01-P1/words.json",
+ "shots": [
+  {
+   "id": 1,
+   "start": 0,
+   "size": "WS",
+   "what": "UJI follow: kamera menoleh mengikuti Tegar berjalan masuk (pan, tanpa geser)",
+   "light": "siang",
+   "cam": {
+    "v": {
+     "pos": [
+      -0.55,
+      1.25,
+      2.5
+     ],
+     "look": [
+      0.17,
+      0.85,
+      -0.95
+     ],
+     "fov": 58,
+     "focus": 3.5,
+     "cInf": 2,
+     "move": "none",
+     "follow": {
+      "who": "TEGAR",
+      "y": 0.85,
+      "amt": 0.45
+     }
+    },
+    "w": {
+     "pos": [
+      -0.6,
+      1.2,
+      2.6
+     ],
+     "look": [
+      0.3,
+      0.85,
+      -0.95
+     ],
+     "fov": 34,
+     "focus": 3.6,
+     "cInf": 2,
+     "move": "none",
+     "follow": {
+      "who": "TEGAR",
+      "y": 0.85,
+      "amt": 0.45
+     }
+    }
+   }
+  },
+  {
+   "id": 2,
+   "start": "line:1-2f",
+   "size": "MCU",
+   "what": "UJI rack focus rak belakang ke Bu Sumi + punch di kata NAIK",
+   "cam": {
+    "v": {
+     "pos": [
+      0.1,
+      1.2,
+      0.55
+     ],
+     "look": [
+      -0.15,
+      1.0,
+      -1.45
+     ],
+     "fov": 44,
+     "focus": 3.4,
+     "cInf": 16,
+     "punch": {
+      "at": "word:5",
+      "k": 0.85,
+      "dur": 3
+     },
+     "rack": {
+      "at": "+3f",
+      "dur": 14,
+      "to": "SUMI"
+     }
+    },
+    "w": {
+     "pos": [
+      -0.35,
+      1.25,
+      1.0
+     ],
+     "look": [
+      0.0,
+      1.0,
+      -1.45
+     ],
+     "fov": 33,
+     "focus": 3.4,
+     "cInf": 16,
+     "punch": {
+      "at": "word:5",
+      "k": 0.85,
+      "dur": 3
+     },
+     "rack": {
+      "at": "+3f",
+      "dur": 14,
+      "to": "SUMI"
+     }
+    }
+   }
+  },
+  {
+   "id": 3,
+   "start": "line:2",
+   "size": "INS",
+   "what": "UJI dua kunci kamera (mendekat lalu naik) + cahaya siang ke sore",
+   "light": {
+    "p": "siang",
+    "to": "sore",
+    "at": "+4f",
+    "dur": 24
+   },
+   "cam": {
+    "v": {
+     "pos": [
+      -0.5,
+      1.82,
+      -0.4
+     ],
+     "look": [
+      -0.62,
+      1.95,
+      -1.99
+     ],
+     "fov": 56,
+     "focus": 1.6,
+     "cInf": 12,
+     "keys": [
+      {
+       "at": "+16f",
+       "pos": [
+        -0.5,
+        1.82,
+        -0.75
+       ],
+       "fov": 50,
+       "focus": 1.25
+      },
+      {
+       "at": "+34f",
+       "look": [
+        -0.62,
+        2.0,
+        -1.99
+       ]
+      }
+     ]
+    },
+    "w": {
+     "pos": [
+      -0.5,
+      1.82,
+      -0.45
+     ],
+     "look": [
+      -0.62,
+      1.95,
+      -1.99
+     ],
+     "fov": 38,
+     "focus": 1.55,
+     "cInf": 12,
+     "keys": [
+      {
+       "at": "+16f",
+       "pos": [
+        -0.5,
+        1.82,
+        -0.8
+       ],
+       "fov": 34,
+       "focus": 1.2
+      },
+      {
+       "at": "+34f",
+       "look": [
+        -0.62,
+        2.0,
+        -1.99
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

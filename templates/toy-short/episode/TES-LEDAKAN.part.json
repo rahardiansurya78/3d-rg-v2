@@ -1,0 +1,195 @@
+{
+ "id": "TES-LEDAKAN",
+ "fps": 30,
+ "dur": 6.0,
+ "scene": "dapur",
+ "shots": [
+  {
+   "id": 1,
+   "start": 0,
+   "size": "MS",
+   "what": "Bagas menunggu di samping kompor, panci presto mendesis",
+   "light": "bohlam",
+   "cam": {
+    "v": {
+     "pos": [
+      -0.55,
+      1.3,
+      0.55
+     ],
+     "look": [
+      0.42,
+      1.0,
+      -1.6
+     ],
+     "fov": 50,
+     "focus": 2.3,
+     "cInf": 8
+    },
+    "w": {
+     "pos": [
+      -0.75,
+      1.3,
+      0.85
+     ],
+     "look": [
+      0.45,
+      1.0,
+      -1.6
+     ],
+     "fov": 34,
+     "focus": 2.7,
+     "cInf": 8
+    }
+   }
+  },
+  {
+   "id": 2,
+   "start": 54,
+   "size": "CU",
+   "what": "tutup panci bergetar makin keras, uap menyembur",
+   "cam": {
+    "v": {
+     "pos": [
+      0.42,
+      1.32,
+      -1.15
+     ],
+     "look": [
+      0.7,
+      1.12,
+      -1.85
+     ],
+     "fov": 44,
+     "focus": 0.75,
+     "cInf": 14
+    },
+    "w": {
+     "pos": [
+      0.6,
+      1.32,
+      -1.15
+     ],
+     "look": [
+      0.7,
+      1.12,
+      -1.85
+     ],
+     "fov": 34,
+     "focus": 0.8,
+     "cInf": 14
+    }
+   }
+  },
+  {
+   "id": 3,
+   "start": 78,
+   "size": "MS",
+   "what": "DUAR: kilat, asap, tutup terbang lalu jatuh di meja, Bagas mundur, lampu berkedip lalu mati",
+   "light": {
+    "p": "bohlam",
+    "to": "malam",
+    "at": "+34f",
+    "dur": 2
+   },
+   "cam": {
+    "v": {
+     "pos": [
+      -0.85,
+      1.35,
+      0.95
+     ],
+     "look": [
+      0.4,
+      1.05,
+      -1.6
+     ],
+     "fov": 54,
+     "focus": 2.6,
+     "cInf": 6,
+     "shake": [
+      {
+       "at": "+0f",
+       "amp": 0.09,
+       "dur": 24,
+       "hz": 8
+      },
+      {
+       "at": "+23f",
+       "amp": 0.02,
+       "dur": 9,
+       "hz": 13
+      }
+     ]
+    },
+    "w": {
+     "pos": [
+      -1.05,
+      1.35,
+      1.25
+     ],
+     "look": [
+      0.42,
+      1.05,
+      -1.6
+     ],
+     "fov": 36,
+     "focus": 3.0,
+     "cInf": 6,
+     "shake": [
+      {
+       "at": "+0f",
+       "amp": 0.09,
+       "dur": 24,
+       "hz": 8
+      },
+      {
+       "at": "+23f",
+       "amp": 0.02,
+       "dur": 9,
+       "hz": 13
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": 4,
+   "start": 138,
+   "size": "MCU",
+   "what": "gelap, asap melayang, Bagas melongo lalu menangis",
+   "cam": {
+    "v": {
+     "pos": [
+      0.43,
+      1.27,
+      0.15
+     ],
+     "look": [
+      -0.1,
+      1.15,
+      -1.32
+     ],
+     "fov": 40,
+     "focus": 1.6,
+     "cInf": 10
+    },
+    "w": {
+     "pos": [
+      0.4,
+      1.27,
+      -0.05
+     ],
+     "look": [
+      -0.06,
+      1.12,
+      -1.32
+     ],
+     "fov": 30,
+     "focus": 1.35,
+     "cInf": 10
+    }
+   }
+  }
+ ]
+}

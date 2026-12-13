@@ -1,0 +1,5 @@
+{ "out": "out/V01/WK-V01-E02.mp4",
+  "parts": [ { "file": "out/V01/WK-V01-E02-P1.mp4", "drop": [[76.0, null]] },
+             { "file": "out/V01/WK-V01-E02-P2.mp4", "drop": [[0, 7.2], [81.0, null]] },
+             { "file": "out/V01/WK-V01-E02-P3.mp4", "drop": [[0, 6.1]] } ],
+  "fade": 0.04 }

@@ -1,0 +1,18 @@
+{
+  "id": "TES-V01-E01-P1",
+  "fps": 30,
+  "dur": 5.0,
+  "scene": "warung",
+  "words": "../out/audio/TES-V01-E01-P1/words.json",
+  "shots": [
+    {"id": 1, "start": 0, "size": "WS", "what": "Tegar jalan masuk dari kanan, Bu Sumi menoleh lalu berbalik",
+     "cam": {"v": {"pos": [-0.55, 1.25, 2.5], "look": [0.17, 0.85, -0.95], "fov": 58, "focus": 3.5, "cInf": 2},
+             "w": {"pos": [-0.6, 1.2, 2.6], "look": [0.3, 0.85, -0.95], "fov": 34, "focus": 3.6, "cInf": 2}}},
+    {"id": 2, "start": "line:1-2f", "size": "MCU", "what": "Bu Sumi dari sisi Tegar, menunjuk papan harga",
+     "cam": {"v": {"pos": [0.1, 1.2, 0.55], "look": [-0.15, 1.0, -1.45], "fov": 44, "focus": 2.05, "cInf": 10},
+             "w": {"pos": [-0.35, 1.25, 1.0], "look": [0.0, 1.0, -1.45], "fov": 33, "focus": 2.45, "cInf": 10}}},
+    {"id": 3, "start": "line:2", "size": "INS", "what": "papan harga ES TEH 3RB -> 5RB",
+     "cam": {"v": {"pos": [-0.5, 1.82, -0.6], "look": [-0.62, 1.95, -1.99], "fov": 52, "focus": 1.4, "cInf": 12},
+             "w": {"pos": [-0.5, 1.82, -0.65], "look": [-0.62, 1.95, -1.99], "fov": 35, "focus": 1.35, "cInf": 12}}}
+  ]
+}

@@ -1,0 +1,239 @@
+{
+ "id": "TES-KAMERA",
+ "fps": 30,
+ "frames": 150,
+ "shots": [
+  {
+   "id": 1,
+   "a": 0,
+   "b": 70,
+   "size": "WS",
+   "what": "UJI follow: kamera menoleh mengikuti Tegar berjalan masuk (pan, tanpa geser)",
+   "drop": false,
+   "cam": {
+    "v": {
+     "pos": [
+      -0.55,
+      1.25,
+      2.5
+     ],
+     "look": [
+      0.17,
+      0.85,
+      -0.95
+     ],
+     "fov": 58,
+     "focus": 3.5,
+     "cInf": 2,
+     "move": "none",
+     "follow": {
+      "who": "TEGAR",
+      "y": 0.85,
+      "amt": 0.45
+     }
+    },
+    "w": {
+     "pos": [
+      -0.6,
+      1.2,
+      2.6
+     ],
+     "look": [
+      0.3,
+      0.85,
+      -0.95
+     ],
+     "fov": 34,
+     "focus": 3.6,
+     "cInf": 2,
+     "move": "none",
+     "follow": {
+      "who": "TEGAR",
+      "y": 0.85,
+      "amt": 0.45
+     }
+    }
+   },
+   "light": {
+    "p": "siang"
+   }
+  },
+  {
+   "id": 2,
+   "a": 70,
+   "b": 114,
+   "size": "MCU",
+   "what": "UJI rack focus rak belakang ke Bu Sumi + punch di kata NAIK",
+   "drop": false,
+   "cam": {
+    "v": {
+     "pos": [
+      0.1,
+      1.2,
+      0.55
+     ],
+     "look": [
+      -0.15,
+      1.0,
+      -1.45
+     ],
+     "fov": 44,
+     "focus": 3.4,
+     "cInf": 16,
+     "punch": {
+      "k": 0.85,
+      "dur": 3,
+      "f": 96
+     },
+     "rack": {
+      "dur": 14,
+      "to": "SUMI",
+      "f": 73
+     }
+    },
+    "w": {
+     "pos": [
+      -0.35,
+      1.25,
+      1.0
+     ],
+     "look": [
+      0.0,
+      1.0,
+      -1.45
+     ],
+     "fov": 33,
+     "focus": 3.4,
+     "cInf": 16,
+     "punch": {
+      "k": 0.85,
+      "dur": 3,
+      "f": 96
+     },
+     "rack": {
+      "dur": 14,
+      "to": "SUMI",
+      "f": 73
+     }
+    }
+   },
+   "light": {
+    "p": "siang"
+   }
+  },
+  {
+   "id": 3,
+   "a": 114,
+   "b": 150,
+   "size": "INS",
+   "what": "UJI dua kunci kamera (mendekat lalu naik) + cahaya siang ke sore",
+   "drop": false,
+   "cam": {
+    "v": {
+     "pos": [
+      -0.5,
+      1.82,
+      -0.4
+     ],
+     "look": [
+      -0.62,
+      1.95,
+      -1.99
+     ],
+     "fov": 56,
+     "focus": 1.6,
+     "cInf": 12,
+     "keys": [
+      {
+       "pos": [
+        -0.5,
+        1.82,
+        -0.75
+       ],
+       "fov": 50,
+       "focus": 1.25,
+       "f": 130
+      },
+      {
+       "look": [
+        -0.62,
+        2.0,
+        -1.99
+       ],
+       "f": 148
+      }
+     ]
+    },
+    "w": {
+     "pos": [
+      -0.5,
+      1.82,
+      -0.45
+     ],
+     "look": [
+      -0.62,
+      1.95,
+      -1.99
+     ],
+     "fov": 38,
+     "focus": 1.55,
+     "cInf": 12,
+     "keys": [
+      {
+       "pos": [
+        -0.5,
+        1.82,
+        -0.8
+       ],
+       "fov": 34,
+       "focus": 1.2,
+       "f": 130
+      },
+      {
+       "look": [
+        -0.62,
+        2.0,
+        -1.99
+       ],
+       "f": 148
+      }
+     ]
+    }
+   },
+   "light": {
+    "p": "siang",
+    "to": "sore",
+    "a": 118,
+    "b": 142
+   }
+  }
+ ],
+ "subs": [
+  {
+   "a": 23,
+   "b": 70,
+   "text": "ES TEH SATU, BU",
+   "who": "TEGAR"
+  },
+  {
+   "a": 72,
+   "b": 114,
+   "text": "HARGANYA NAIK",
+   "who": "SUMI"
+  },
+  {
+   "a": 114,
+   "b": 150,
+   "text": "LIMA RIBU?!",
+   "who": "TEGAR"
+  }
+ ],
+ "mouth": {
+  "TEGAR": "000000000000000000000000122221012222101222210012222100000122221000000000000000000000000000000000000000000000000000012222210122222101122221001222211000",
+  "SUMI": "000000000000000000000000000000000000000000000000000000000000000000000000001222210012222100122221001222210012222100000000000000000000000000000000000000"
+ },
+ "drops_s": [],
+ "report": [
+  "TES-KAMERA: 3 shots, 150 frames, median shot 1.47 s (reference ~2.5 s), 3 subtitles"
+ ]
+}

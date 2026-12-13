@@ -1,0 +1,19 @@
+{
+  "dur": 5.0,
+  "out": "../out/audio/TES-V01-E01-P1",
+  "lines": [
+    {"file": "../voice/tegar_1b.mp3", "at": 0.75, "who": "TEGAR", "text": "ES TEH SATU, BU"},
+    {"file": "../voice/sumi_1b.mp3",  "at": 2.40, "who": "SUMI",  "text": "HARGANYA NAIK"},
+    {"file": "../voice/tegar_2a.mp3", "at": 3.78, "who": "TEGAR", "text": "LIMA RIBU?!"}
+  ],
+  "music": {"file": "bed_a.mp3"},
+  "sfx": [
+    {"file": "amb_a.mp3", "at": 0.0, "gain_db": -12},
+    {"file": "sfx_jar_a.mp3", "at": -1.33, "src": [1.55, 2.3], "gain_db": -3},
+    {"file": "sfx_steps_b.mp3", "at": 0.55, "src": [1.20, 1.36], "gain_db": -4},
+    {"file": "sfx_steps_b.mp3", "at": 0.70, "src": [1.39, 1.55], "gain_db": -4},
+    {"file": "sfx_steps_b.mp3", "at": 0.84, "src": [1.66, 1.82], "gain_db": -4},
+    {"file": "sfx_steps_b.mp3", "at": 0.97, "src": [1.97, 2.13], "gain_db": -4},
+    {"file": "sfx_steps_b.mp3", "at": 1.15, "src": [2.17, 2.33], "gain_db": -5}
+  ]
+}
