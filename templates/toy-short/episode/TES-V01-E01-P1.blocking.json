@@ -1,0 +1,19 @@
+{
+  "id": "TES-V01-E01-P1", "fps": 30, "dur": 5.0,
+  "props": [
+    {"name": "COUNTER", "at": [0, -1.0], "size": [1.8, 0.3], "h": 0.65},
+    {"name": "RAK", "at": [0, -1.95], "size": [3.0, 0.3]},
+    {"name": "PAPAN", "at": [-0.62, -1.99]}
+  ],
+  "actors": {
+    "SUMI": [
+      {"at": 0, "pos": [-0.15, 0.06, -1.45], "face": -0.85, "note": "di balik counter, sibuk dengan toples (kepala menunduk)"},
+      {"at": 58, "go": 34, "lead": 8, "face": {"to": "TEGAR", "cheat": 0.1}, "note": "dengar Tegar: kepala duluan, badan menyusul; f82 menunjuk PAPAN"}
+    ],
+    "TEGAR": [
+      {"at": 0, "pos": [2.15, -0.5], "note": "di luar bingkai kanan"},
+      {"at": 46, "go": 4, "pos": [0.45, -0.5], "lead": 0, "talks": true, "face": {"to": "SUMI", "cheat": 0.8}, "note": "jalan masuk, berhenti di depan counter, buka V ke kamera"}
+    ]
+  },
+  "axis": [{"at": 0, "pair": ["TEGAR", "SUMI"], "side": [0, 3]}]
+}

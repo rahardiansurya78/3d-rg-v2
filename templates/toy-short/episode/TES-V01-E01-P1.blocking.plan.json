@@ -1,0 +1,151 @@
+{
+ "id": "TES-V01-E01-P1",
+ "fps": 30,
+ "frames": 150,
+ "actors": {
+  "SUMI": {
+   "pos": [
+    -0.15,
+    0.06,
+    -1.45
+   ],
+   "yaw": -0.85,
+   "segs": [
+    {
+     "kind": "turn",
+     "f0": 34,
+     "f1": 58,
+     "from": -0.85,
+     "to": 0.46331626149196814,
+     "lead": 8
+    }
+   ],
+   "marks": [
+    {
+     "i": 1,
+     "f": 0,
+     "pos": [
+      -0.15,
+      0.06,
+      -1.45
+     ],
+     "note": "di balik counter, sibuk dengan toples (kepala menunduk)"
+    },
+    {
+     "i": 2,
+     "f": 58,
+     "pos": [
+      -0.15,
+      0.06,
+      -1.45
+     ],
+     "note": "dengar Tegar: kepala duluan, badan menyusul; f82 menunjuk PAPAN"
+    }
+   ]
+  },
+  "TEGAR": {
+   "pos": [
+    2.15,
+    0.0,
+    -0.5
+   ],
+   "yaw": -1.5707963267948966,
+   "segs": [
+    {
+     "kind": "walk",
+     "f0": 4,
+     "f1": 46,
+     "from": [
+      2.15,
+      0.0,
+      -0.5
+     ],
+     "to": [
+      0.45,
+      0.0,
+      -0.5
+     ],
+     "yaw": -1.5707963267948966,
+     "talks": true
+    },
+    {
+     "kind": "turn",
+     "f0": 38,
+     "f1": 54,
+     "from": -1.5707963267948966,
+     "to": -1.778276392097825,
+     "lead": 0
+    }
+   ],
+   "marks": [
+    {
+     "i": 1,
+     "f": 0,
+     "pos": [
+      2.15,
+      0.0,
+      -0.5
+     ],
+     "note": "di luar bingkai kanan"
+    },
+    {
+     "i": 2,
+     "f": 46,
+     "pos": [
+      0.45,
+      0.0,
+      -0.5
+     ],
+     "note": "jalan masuk, berhenti di depan counter, buka V ke kamera"
+    }
+   ]
+  }
+ },
+ "axis": [
+  {
+   "f": 0,
+   "pair": [
+    "TEGAR",
+    "SUMI"
+   ],
+   "side": [
+    0,
+    3
+   ]
+  }
+ ],
+ "props": [
+  {
+   "name": "COUNTER",
+   "at": [
+    0,
+    -1.0
+   ],
+   "size": [
+    1.8,
+    0.3
+   ],
+   "h": 0.65
+  },
+  {
+   "name": "RAK",
+   "at": [
+    0,
+    -1.95
+   ],
+   "size": [
+    3.0,
+    0.3
+   ]
+  },
+  {
+   "name": "PAPAN",
+   "at": [
+    -0.62,
+    -1.99
+   ]
+  }
+ ],
+ "room": null,
+ "warn": []
+}

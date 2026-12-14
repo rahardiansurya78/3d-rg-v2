@@ -306,3 +306,50 @@ export const PhonePreview: React.FC = () => {
     </AbsoluteFill>
   );
 };
+
+// ---- character sheet (lembar tokoh): frames 0-3 = turnaround (depan, 3/4, samping, belakang), 4.. = EXPRS close-ups.
+// One toy from CAST (props {"who": "SUMI"}) or a spec under test (props {"spec": {...ToySpec}}); scripts/char_sheet.py
+// renders every frame and tiles them into one sheet to approve before the character goes into a part.
+import { getInputProps } from "remotion";
+import { CAST } from "./cast";
+import type { ToySpec } from "./toy";
+export const CHAR_VIEWS = ["depan", "3/4", "samping", "belakang"];
+export const CHAR_FRAMES = CHAR_VIEWS.length + EXPRS.length;
+const CharInner: React.FC = () => {
+  const f = useCurrentFrame();
+  const { camera: c, gl } = useThree();
+  const cam = c as THREE.PerspectiveCamera;
+  const w = useMemo(() => {
+    const p = getInputProps() as { who?: string; spec?: ToySpec };
+    const spec = p.spec ?? (CAST as Record<string, ToySpec>)[p.who ?? "SUMI"];
+    if (!spec) throw new Error(`CharSheet: no CAST entry ${p.who}`);
+    const g = new THREE.Group(); const t = makeToy(spec); g.add(t.root);
+    const floor = new THREE.Mesh(new THREE.CircleGeometry(1.2, 40), new THREE.MeshStandardMaterial({ color: "#e8e2d6", roughness: 0.9 }));
+    floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; g.add(floor);
+    const rig = makeLights({ target: [0, 1, 0], bounds: 2, lampAt: [0, 2, 1] }); rig.set("siang"); g.add(rig.group);
+    return { g, t, k: spec.scale ?? 1 };
+  }, []);
+  useMemo(() => { gl.shadowMap.type = THREE.PCFSoftShadowMap; }, [gl]);
+  idle(w.t, 40, 4);
+  w.t.root.rotation.y = 0;
+  cam.layers.enable(NOINK);
+  const k = w.k;
+  if (f < CHAR_VIEWS.length) {
+    w.t.face("neutral", 0, 0);
+    w.t.root.rotation.y = [0, -0.7, -Math.PI / 2, Math.PI][f];
+    cam.position.set(0, 0.75 * k, 3.1); cam.fov = 30; cam.lookAt(0, 0.66 * k, 0);
+  } else {
+    w.t.face(EXPRS[Math.min(f - CHAR_VIEWS.length, EXPRS.length - 1)], 0, 0);
+    cam.position.set(0, 1.0 * k, 1.25); cam.fov = 32; cam.lookAt(0, 0.98 * k, 0);
+  }
+  cam.updateProjectionMatrix();
+  return <primitive object={w.g} dispose={null} />;
+};
+export const CharSheet: React.FC = () => {
+  const { width, height } = useVideoConfig();
+  return (
+    <AbsoluteFill style={{ background: "#cfe3f2" }}>
+      <ThreeCanvas width={width} height={height} shadows camera={{ fov: 30, near: 0.03, far: 60 }}><CharInner /></ThreeCanvas>
+    </AbsoluteFill>
+  );
+};

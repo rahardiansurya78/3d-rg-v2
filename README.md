@@ -15,6 +15,16 @@ Versi kedua dari [3d-animation-rg](https://github.com/rahardiansurya78/3d-animat
 - **Look v2**: tinta coklat `#4d3d2e`, kurva grade baru, plester dinding bertekstur.
 - **Rencana shot sebagai data** (`part.json` → `plan_part.py`). Cut bisa diikat ke dialog (`line:N`, `word:K`,
   `after:N`), dan kamera mendukung follow, punch, glide, serta shake.
+- **Konsep blocking** (`blocking.json` → `blocking.py`): denah tampak atas per adegan untuk disetujui sebelum kamera
+  ditempatkan, cek garis 180°, jarak ngobrol, dan arah hadap; `stage()` memakai data itu di kode adegan.
+- **Kamera otomatis** dari blocking: tulis `"frame": {"who": "SUMI", "over": "TEGAR"}`, posisi kamera dihitung dari
+  ukuran shot, garis 180°, dinding, perabot, dan tokoh lain yang menghalangi.
+- **Cek kesinambungan**: arah pandang antar cut (eyeline) dan barang di tangan (kiri/kanan, satu pemegang).
+- **Animatic**: video kasar bersuara dengan label shot, ±2,8× lebih cepat dari render akhir, untuk menilai ritme sebelum
+  render malam.
+- **Pustaka kostum + lembar tokoh**: jilbab, peci, topi, kacamata, kumis/jenggot, kerut, tahi lalat, botak, kuncir,
+  rambut panjang, celana panjang, rok panjang, lengan panjang, kerah kemeja, badan ramping/gemuk, anak-anak;
+  `char_sheet.py` membuat lembar 4 sudut + 12 ekspresi.
 - **Tangan ke wajah/benda** (`reach()` IK), adegan malam, ledakan, dan serah-terima barang.
 - **Audio**: suara ElevenLabs, SFX, musik, mix −14 LUFS dengan ducking, dan subtitle per kata.
 - **Diuji pada Part utuh**: 84 detik, 32 shot. Pelajarannya dicatat di `SKILL.md` ("Pelajaran Part utuh pertama").
@@ -22,7 +32,8 @@ Versi kedua dari [3d-animation-rg](https://github.com/rahardiansurya78/3d-animat
 ## Alur singkat
 1. Rencana cerita N bulan: dunia, `BIBLE.md`, `RENCANA.md`, `STORY_LEDGER.md`
 2. Gaya tokoh dan set, lalu palet warna, lalu jadwal aset
-3. Naskah per pekan, suara, rencana shot, build, cek tampilan, SFX dan musik
+3. Naskah per pekan, suara, konsep blocking (denah disetujui), rencana shot (kamera otomatis), build, animatic, cek
+   tampilan, SFX dan musik
 4. Render malam otomatis, lalu gabung ke **Part** (TikTok 9:16) → **Episode** (YouTube 9:16) → **Volume** mingguan
    (16:9)
 

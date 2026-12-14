@@ -5,3 +5,12 @@ __pycache__/
 *.mp4
 *.wav
 public/fonts/*.ttf
+# bahan studi pribadi referensi: jangan pernah dipublikasikan
+references/frames/
+references/sheets/
+references/reports/naskah_cerita.md
+references/reports/naskah_per_video.md
+references/reports/audio_visual_tiktok.md
+references/reports/youtube.md
+*.bak
+*.bak-*

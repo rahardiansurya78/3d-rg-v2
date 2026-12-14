@@ -12,7 +12,7 @@ export type Mouth = 0 | 1 | 2; // closed, half, open (lip flap)
 
 export type ToySpec = {
   skin: string;
-  hair: "spiky" | "rollers" | "bun" | "bowl";
+  hair: "spiky" | "rollers" | "bun" | "bowl" | "ponytail" | "long" | "bald";
   apron?: string; // apron colour over the top (front panel + neck strap)
   hairColor: string;
   top: string; // shirt / dress colour
@@ -21,6 +21,16 @@ export type ToySpec = {
   bottom: string; // shorts colour
   sandal: string;
   browColor?: string;
+  // ---- costume library (14 Dec 2026). All optional: a spec without them builds exactly the figure it built before.
+  headwear?: { kind: "hijab" | "peci" | "cap"; color: string }; // hijab hides the hair and drapes over the shoulders
+  glasses?: { kind: "round" | "square"; color?: string };
+  face?: { mustache?: string; beard?: string; wrinkles?: boolean; mole?: [number, number] }; // drawn on the face texture; mole = canvas px (512²)
+  skirt?: "long";   // long skirt / sarung to the ankles (dress colour if dress, else `bottom`); the legs swing inside it
+  pants?: boolean;   // long trousers to the ankle in the `bottom` colour (instead of shorts + bare legs)
+  sleeves?: "long";  // long sleeves in the `top` colour down to the wrist
+  collar?: string;   // shirt collar + button placket (kemeja / seragam) in this colour
+  build?: "slim" | "stout"; // narrower / wider body
+  scale?: number;    // whole figure (child ±0.8; eyes then sit at ±0.8 m instead of 1.0 m)
 };
 
 export type Toy = {
@@ -194,6 +204,22 @@ function drawFace(g: CanvasRenderingContext2D, e: Expr, m: Mouth, blink: number,
   }
 }
 
+/** per-character marks on top of any expression: wrinkles (age), mole, mustache, beard (beard opens with the mouth) */
+function drawExtras(g: CanvasRenderingContext2D, x: NonNullable<ToySpec["face"]>, m: Mouth) {
+  g.lineCap = "round";
+  if (x.wrinkles) {
+    g.strokeStyle = "rgba(90,50,40,.45)"; g.lineWidth = 4;
+    for (const [cx, sd] of [[190, -1], [322, 1]] as const) for (const dy of [-8, 6]) { g.beginPath(); g.moveTo(cx + 34 * sd, 240 + dy); g.lineTo(cx + 50 * sd, 236 + dy * 1.6); g.stroke(); }
+    for (const dy of [0, 12]) { g.beginPath(); g.moveTo(222, 122 + dy); g.quadraticCurveTo(256, 114 + dy, 290, 122 + dy); g.stroke(); } // forehead
+  }
+  if (x.mole) { g.fillStyle = "#3a2320"; g.beginPath(); g.arc(x.mole[0], x.mole[1], 7, 0, Math.PI * 2); g.fill(); }
+  if (x.beard) { g.fillStyle = x.beard; g.beginPath(); g.ellipse(256, m ? 420 : 404, 70, 40, 0, 0, Math.PI * 2); g.fill(); }
+  if (x.mustache) {
+    g.fillStyle = x.mustache;
+    for (const sd of [-1, 1]) { g.beginPath(); g.ellipse(256 + 26 * sd, 302, 30, 11, 0.18 * sd, 0, Math.PI * 2); g.fill(); }
+  }
+}
+
 // ---- figure -------------------------------------------------------------------------------------------------
 export function makeToy(s: ToySpec): Toy {
   const root = new THREE.Group();
@@ -204,23 +230,54 @@ export function makeToy(s: ToySpec): Toy {
     : plastic(s.top, 0.72);
   const bottom = plastic(s.bottom, 0.75);
   const sandal = plastic(s.sandal, 0.5);
+  const bw = s.build === "slim" ? 0.86 : s.build === "stout" ? 1.18 : 1; // body width factor
+  const bd = s.build === "stout" ? 1.12 : 1;                              // body depth factor
+  const legMat = s.pants ? bottom : skin;
+  const armMat = s.sleeves === "long" ? topMat : skin;
+  if (s.scale) root.scale.setScalar(s.scale);
 
   const hips = at(root, 0, 0.42, 0);
   const torso = at(hips, 0, 0, 0);
-  torso.add(rbox(0.44, 0.34, 0.28, 0.09, topMat, 0, 0.16, 0));
-  if (s.dress) torso.add(rbox(0.48, 0.3, 0.31, 0.06, topMat, 0, -0.1, 0));
-  else hips.add(rbox(0.42, 0.12, 0.27, 0.04, bottom, 0, -0.02, 0));
+  torso.add(rbox(0.44 * bw, 0.34, 0.28 * bd, 0.09, topMat, 0, 0.16, 0));
+  if (s.dress) torso.add(rbox(0.48 * bw, 0.3, 0.31 * bd, 0.06, topMat, 0, -0.1, 0));
+  else hips.add(rbox(0.42 * bw, 0.12, 0.27 * bd, 0.04, bottom, 0, -0.02, 0));
+  if (s.skirt === "long") hips.add(rbox(0.5 * bw, 0.36, 0.34 * bd, 0.07, s.dress ? topMat : bottom, 0, -0.2, 0));
+  if (s.collar) {
+    const cm = plastic(s.collar, 0.6);
+    for (const sd of [-1, 1]) { const c = rbox(0.13, 0.05, 0.1, 0.015, cm, 0.07 * sd, 0.325, 0.1 * bd); c.rotation.z = -0.35 * sd; torso.add(c); }
+    torso.add(rbox(0.035, 0.3, 0.02, 0.008, cm, 0, 0.15, 0.141 * bd)); // button placket
+  }
   if (s.apron) {
     const ap = plastic(s.apron, 0.8);
-    torso.add(rbox(0.34, 0.46, 0.03, 0.012, ap, 0, 0.05, 0.155 + (s.dress ? 0.01 : 0)));
-    torso.add(rbox(0.3, 0.03, 0.04, 0.01, ap, 0, 0.3, 0.13)); // neck strap
+    torso.add(rbox(0.34 * bw, 0.46, 0.03, 0.012, ap, 0, 0.05, 0.155 * bd + (s.dress ? 0.01 : 0)));
+    torso.add(rbox(0.3, 0.03, 0.04, 0.01, ap, 0, 0.3, 0.13 * bd)); // neck strap
   }
 
   // head
   const head = at(torso, 0, 0.34, 0);
   head.add(rbox(0.5, 0.46, 0.42, 0.13, skin, 0, 0.23, 0));
   for (const x of [-0.27, 0.27]) head.add(rbox(0.07, 0.13, 0.1, 0.03, skin, x, 0.22, 0));
-  if (s.hair === "spiky") {
+  const hijab = s.headwear?.kind === "hijab";
+  if (hijab) {
+    // hijab: hood around the face (face plane stays free) + drape over the shoulders; no hair
+    const hm = plastic(s.headwear!.color, 0.78);
+    head.add(rbox(0.66, 0.6, 0.44, 0.22, hm, 0, 0.23, -0.04));               // rounded hood; front (z 0.18) stays behind the face
+    head.add(rbox(0.5, 0.08, 0.26, 0.04, hm, 0, -0.03, 0.05));               // wrap under the chin
+    torso.add(rbox(0.62 * bw, 0.22, 0.4 * bd, 0.1, hm, 0, 0.26, 0.0));       // drape over shoulders and chest
+  } else if (s.hair === "bald") {
+    for (const x of [-0.255, 0.255]) head.add(rbox(0.03, 0.09, 0.18, 0.015, hair, x, 0.31, -0.09)); // fringe of hair above the ears
+    head.add(rbox(0.46, 0.09, 0.04, 0.02, hair, 0, 0.29, -0.205));
+  } else if (s.hair === "ponytail" || s.hair === "long") {
+    head.add(rbox(0.54, 0.14, 0.46, 0.05, hair, 0, 0.46, -0.01));
+    head.add(rbox(0.54, 0.36, 0.13, 0.05, hair, 0, 0.3, -0.18));
+    head.add(rbox(0.5, 0.08, 0.08, 0.03, hair, 0, 0.42, 0.19)); // fringe
+    for (const x of [-0.26, 0.26]) head.add(rbox(0.06, s.hair === "long" ? 0.42 : 0.24, 0.36, 0.02, hair, x, s.hair === "long" ? 0.22 : 0.34, -0.02));
+    if (s.hair === "long") head.add(rbox(0.54, 0.5, 0.1, 0.05, hair, 0, 0.1, -0.2)); // hair down the back to the shoulders
+    else {
+      const tie = new THREE.Mesh(new THREE.SphereGeometry(0.06, 14, 10), plastic("#c0392b", 0.5)); tie.position.set(0, 0.48, -0.27); head.add(tie);
+      const tail = rbox(0.12, 0.34, 0.1, 0.05, hair, 0, 0.32, -0.3); tail.rotation.x = 0.25; head.add(tail);
+    }
+  } else if (s.hair === "spiky") {
     head.add(rbox(0.54, 0.12, 0.46, 0.04, hair, 0, 0.47, -0.01));
     head.add(rbox(0.54, 0.3, 0.12, 0.04, hair, 0, 0.34, -0.18));
     for (const [x, rz, h] of [[-0.14, 0.35, 0.16], [0.02, -0.2, 0.2], [0.17, -0.55, 0.15]] as const) {
@@ -260,6 +317,24 @@ export function makeToy(s: ToySpec): Toy {
     }
   }
 
+  if (s.headwear?.kind === "peci" || s.headwear?.kind === "cap") {
+    const hm = plastic(s.headwear.color, s.headwear.kind === "peci" ? 0.55 : 0.7);
+    head.add(rbox(0.5, 0.16, 0.42, 0.04, hm, 0, 0.58, -0.01));                                     // crown
+    if (s.headwear.kind === "cap") head.add(rbox(0.42, 0.03, 0.22, 0.012, hm, 0, 0.5, 0.29));    // visor
+  }
+  if (s.glasses) {
+    // frames sit just in front of the face plane, centred on the painted eyes (canvas 190/322, 245 of 512)
+    const gm = plastic(s.glasses.color ?? "#1d1518", 0.35);
+    for (const x of [-0.054, 0.054]) {
+      const ring = s.glasses.kind === "round"
+        ? new THREE.Mesh(new THREE.TorusGeometry(0.045, 0.008, 8, 28), gm)
+        : new THREE.Mesh(new THREE.TorusGeometry(0.05, 0.008, 4, 4), gm);
+      if (s.glasses.kind === "square") ring.rotation.z = Math.PI / 4;
+      ring.position.set(x, 0.229, 0.222); head.add(ring);
+    }
+    head.add(rbox(0.03, 0.01, 0.01, 0.004, gm, 0, 0.235, 0.222));                                  // bridge (no temples: seen from the front they read as dots on the face)
+  }
+
   // face texture on the front of the head (NOINK: the plane never adds or hides ink lines)
   const fc = document.createElement("canvas");
   fc.width = FW; fc.height = FH;
@@ -279,17 +354,18 @@ export function makeToy(s: ToySpec): Toy {
     if (k === key) return;
     key = k;
     drawFace(fg, e, m, blink, s.browColor ?? "#1d1518");
+    if (s.face) drawExtras(fg, s.face, m);
     ftex.needsUpdate = true;
   };
   face("neutral", 0, 0);
 
   // arms: short sleeve + skin forearm + mitten hand
   const arm = (side: 1 | -1) => {
-    const sh = at(torso, 0.27 * side, 0.29, 0);
+    const sh = at(torso, (0.27 + 0.22 * (bw - 1)) * side, 0.29, 0);
     sh.add(rbox(0.14, 0.12, 0.15, 0.04, topMat, 0, -0.04, 0));
-    sh.add(rbox(0.11, 0.12, 0.12, 0.04, skin, 0, -0.14, 0));
+    sh.add(rbox(0.11, 0.12, 0.12, 0.04, armMat, 0, -0.14, 0));
     const el = at(sh, 0, -0.19, 0);
-    el.add(rbox(0.105, 0.13, 0.115, 0.04, skin, 0, -0.06, 0));
+    el.add(rbox(0.105, 0.13, 0.115, 0.04, armMat, 0, -0.06, 0));
     const hand = at(el, 0, -0.16, 0.01);
     hand.add(rbox(0.14, 0.13, 0.14, 0.064, skin, 0, 0, 0));
     hand.add(rbox(0.05, 0.08, 0.06, 0.02, skin, -0.075 * side, 0.02, 0.03)); // thumb
@@ -302,14 +378,14 @@ export function makeToy(s: ToySpec): Toy {
   // shin. Always bend with t.knees(left, right) (rad, > 0 = shin swings back like a real knee): it does the swap.
   const KNEE = -0.2;
   const leg = (side: 1 | -1) => {
-    const hp = at(hips, 0.1 * side, -0.06, 0);
+    const hp = at(hips, 0.1 * bw * side, -0.06, 0);
     if (!s.dress) hp.add(rbox(0.17, 0.12, 0.19, 0.04, bottom, 0, -0.04, 0));
-    const whole = rbox(0.13, 0.26, 0.14, 0.04, skin, 0, -0.2, 0); hp.add(whole);       // straight: one piece (as before)
-    const thigh = rbox(0.13, 0.15, 0.14, 0.04, skin, 0, -0.145, 0); hp.add(thigh);     // bent: thigh -0.07 .. -0.22
+    const whole = rbox(0.13, 0.26, 0.14, 0.04, legMat, 0, -0.2, 0); hp.add(whole);       // straight: one piece (as before)
+    const thigh = rbox(0.13, 0.15, 0.14, 0.04, legMat, 0, -0.145, 0); hp.add(thigh);     // bent: thigh -0.07 .. -0.22
     const kn = at(hp, 0, KNEE, 0);
-    const roller = new THREE.Mesh(new THREE.CylinderGeometry(0.066, 0.066, 0.124, 20), skin);
+    const roller = new THREE.Mesh(new THREE.CylinderGeometry(0.066, 0.066, 0.124, 20), legMat);
     roller.rotation.z = Math.PI / 2; kn.add(roller);
-    const shin = rbox(0.13, 0.15, 0.14, 0.04, skin, 0, -0.055, 0); kn.add(shin);       // shin -0.18 .. -0.33 (hip space)
+    const shin = rbox(0.13, 0.15, 0.14, 0.04, legMat, 0, -0.055, 0); kn.add(shin);       // shin -0.18 .. -0.33 (hip space)
     kn.add(rbox(0.16, 0.04, 0.26, 0.015, sandal, 0, -0.14, 0.04));
     kn.add(rbox(0.03, 0.04, 0.1, 0.01, sandal, 0, -0.11, 0.06));
     const bend = (a: number) => {

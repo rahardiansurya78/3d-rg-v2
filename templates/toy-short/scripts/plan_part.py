@@ -37,6 +37,9 @@ Writes next to the part file:
   <PART>.plan.json  {id, fps, frames, shots:[{id,a,b,size,cam:{v,w},drop}], subs:[{a,b,text,who}],
                      mouth:{WHO: "0012210..."} (one digit per frame: 0 closed, 1 half, 2 open), drops_s:[[s,e]], report}
   <PART>.shots.json {"shots": [{id,a,b}]}  -> python scripts/short_qa.py <video> <dir> <PART>.shots.json
+If <PART>.blocking.json (step 6b, scripts/blocking.py) sits next to the part file, the blocking is resolved again and
+every camera is checked against it (180-degree line, talking distance, speaking while walking); per-shot floor plans
+go to <PART>.blocking.png.
 Checks (printed, also in report): shots contiguous from 0 to the end, both formats have a camera, shot lengths vs the
 reference rhythm (median ~2.5 s, 3 % > 6 s), subtitles cut short by a cut, words that fall across a cut.
 """
@@ -97,7 +100,7 @@ def chunks(words):
     return merged
 
 
-def plan(part, base):
+def plan(part, base, blk=None):
     fps = part.get("fps", 30)
     N = round(part["dur"] * fps)
     wpath = part.get("words")
@@ -115,6 +118,19 @@ def plan(part, base):
         s["b"] = shots[i + 1]["a"] if i + 1 < len(shots) else N
     # ---- camera extras and light: anchors -> absolute frames
     at = lambda v, s: anchor(v, words, lines, fps, s["a"])
+    # ---- automatic cameras ("frame"): placed from the blocking; hand-written cam keys still override field by field
+    for src, s in zip(part["shots"], shots):
+        if "frame" not in src:
+            continue
+        if blk is None:
+            raise SystemExit(f"shot {s['id']}: \"frame\" needs <PART>.blocking.json next to the part file")
+        import blocking
+        fr = src["frame"]
+        auto, note = blocking.frame_cam(blk, fr, at(fr["at"], s) if "at" in fr else s["a"], fr.get("size", s["size"]))
+        s["cam"] = {fmt: {**auto[fmt], **s["cam"].get(fmt, {})} for fmt in ("v", "w")}
+        s["auto"] = note
+        if "WARN" in note:
+            warn.append(f"shot {s['id']}: automatic camera {note.split('WARN ')[1]}")
     last_light = None
     for src, s in zip(part["shots"], shots):
         inside = lambda f, what: warn.append(f"shot {s['id']}: {what} at frame {f} is outside the shot ({s['a']}-{s['b'] - 1})") if not s["a"] <= f < s["b"] else None
@@ -201,7 +217,7 @@ def plan(part, base):
     report = [f"{part['id']}: {len(shots)} shots, {N} frames, median shot {statistics.median(lens):.2f} s "
               f"(reference ~2.5 s), {len(subs)} subtitles"] + [f"WARN {w}" for w in warn]
     return {"id": part["id"], "fps": fps, "frames": N,
-            "shots": [{k: s[k] for k in ("id", "a", "b", "size", "what", "drop", "cam", "light") if k in s} for s in shots],
+            "shots": [{k: s[k] for k in ("id", "a", "b", "size", "what", "drop", "cam", "light", "auto") if k in s} for s in shots],
             "subs": subs, "mouth": {k: "".join(map(str, v)) for k, v in mouth.items()},
             "drops_s": [[s["a"] / fps, s["b"] / fps] for s in shots if s["drop"]], "report": report}
 
@@ -246,12 +262,27 @@ if __name__ == "__main__":
         sys.exit()
     src = sys.argv[1]
     base = os.path.dirname(os.path.abspath(src))
-    p = plan(json.load(open(src, encoding="utf-8")), base)
     stem = src[: -len(".part.json")] if src.endswith(".part.json") else os.path.splitext(src)[0]
+    bpath = stem + ".blocking.json"   # step 6b: approved blocking next to the part -> automatic cameras + checks
+    blk = None
+    if os.path.exists(bpath):
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import blocking
+        blk = blocking.resolve(json.load(open(bpath, encoding="utf-8")), base)
+    p = plan(json.load(open(src, encoding="utf-8")), base, blk)
     json.dump(p, open(stem + ".plan.json", "w", encoding="utf-8"), indent=1, ensure_ascii=False)
     json.dump({"shots": [{k: s[k] for k in ("id", "a", "b")} for s in p["shots"]]}, open(stem + ".shots.json", "w"), indent=1)
     print("\n".join(p["report"]))
     for s in p["shots"]:
-        print(f"  shot {s['id']}: {s['a']:4d}-{s['b']:4d}  {s['size']:<4} {s['what']}{'  [BUANG]' if s['drop'] else ''}")
+        print(f"  shot {s['id']}: {s['a']:4d}-{s['b']:4d}  {s['size']:<4} {s['what']}{'  [BUANG]' if s['drop'] else ''}"
+              + (f"  [auto {s['auto']}]" if s.get("auto") else ""))
     for s in p["subs"]:
         print(f"  sub {s['a']:4d}-{s['b']:4d}  {s['who']:<6} {s['text']}")
+    if blk:
+        r = blk
+        json.dump(blocking.strip(r), open(stem + ".blocking.plan.json", "w", encoding="utf-8"), indent=1, ensure_ascii=False)
+        png = blocking.draw(r, p, stem + ".blocking.png")
+        bw = r["warn"] + blocking.check_plan(r, p, json.load(open(src, encoding="utf-8")))
+        print(f"blocking: {bpath} -> {png} ({len(bw)} warnings)")
+        for w in bw:
+            print("WARN", w)

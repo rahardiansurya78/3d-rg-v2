@@ -1,6 +1,6 @@
 ---
-name: toy-3d-story-short
-description: Rencanakan dan produksi serial komedi-misteri animasi 3D bergaya "figur mainan blok" seperti channel kacaurus (YouTube/TikTok @kacaurus) — karakter 3D kotak membulat dengan wajah 2D, set Indonesia, garis tinta tipis, subtitle kapital 2–3 kata (Luckiest Guy putih berkerangka hitam, tanpa watermark/hook text), zona aman 9:16, staging realistis, narasi "gue" orang pertama — dirender dengan three.js di dalam Remotion, tanpa AI video generator. Mencakup rencana cerita berbulan-bulan, pilihan gaya tokoh/set dan palet, jadwal aset, naskah 3 part per hari (TikTok 9:16, 65–95 dtk), Episode gabungan (YouTube 9:16), Volume mingguan 16:9 yang dirender ulang horizontal, antrean render malam otomatis, dan penamaan file. Juga memperbarui referensi (download video baru kacaurus + ukur per frame). Gunakan saat pengguna minta "video/serial kayak kacaurus", "gaya kacaurus", "animasi kotak/blok/mainan 3D", rencana konten Part/Episode/Volume, episode Kos Kotak atau serial toy 3D lain, cerita bersambung Bagian 1/2/3, jadwal render malam, atau "pakai skill toy 3d" — walaupun tidak menyebut nama skill. Untuk kartun 2D di dunia 3D bertinta tebal pakai cartoon-3d-short.
+name: 3d-rg-v2
+description: Rencanakan dan produksi serial komedi-misteri animasi 3D bergaya figur mainan blok (gaya kacaurus) — tokoh 3D kotak membulat berwajah 2D, set Indonesia, tinta tipis, subtitle kapital 2–3 kata Luckiest Guy, zona aman 9:16, narasi "gue", dirender three.js di Remotion tanpa AI video generator. Mencakup rencana cerita berbulan-bulan, gaya tokoh/set dan palet, jadwal aset, naskah 3 part per hari (TikTok 9:16), Episode (YouTube 9:16), Volume mingguan 16:9, antrean render malam, dan penamaan file. Gunakan saat pengguna minta animasi kotak/blok/mainan 3D, serial toy 3D, rencana Part/Episode/Volume, cerita bersambung, jadwal render malam, atau "pakai skill toy 3d". Untuk kartun 2D di dunia 3D bertinta tebal pakai cartoon-3d-short.
 ---
 
 # Toy 3D story short (gaya kacaurus, three.js + Remotion)
@@ -82,6 +82,9 @@ di depan, render setiap malam 23.00 lewat antrean otomatis.
 - Batasan jujur: mesin ini membuat bentuk dari balok dan primitif membulat; kain berlipat, rambut helai, atau wajah
   realistis tidak bisa ditiru persis — hasilnya selalu versi "mainan" dari referensi.
 - Simpan pilihan dan spesifikasi kode tiap tokoh di `BIBLE.md`.
+- **Lembar tokoh (wajib sebelum tokoh dipakai di part):** `python scripts/char_sheet.py <NAMA_CAST>` (atau
+  `--spec spec.json NAMA` untuk tokoh yang masih diuji) → `out/tokoh/<NAMA>.sheet.jpg`: tampak depan, 3/4, samping,
+  belakang + 12 ekspresi, ±35 dtk. Tunjukkan ke pengguna; tokoh baru masuk `cast.ts` setelah disetujui.
 
 ### 3. Palet warna dan cahaya
 - Render 3 gambar diam **dengan tokoh dan set dari langkah 2**: A seperti kacaurus (hangat krem, hitam terangkat) ·
@@ -142,6 +145,77 @@ baris beremosi kuat; musik sekali per suasana; SFX dari pustaka (`audio/lib/`, `
 - Narasi "gue" (narator) dibuat dengan cara yang sama sebagai baris `who: "NARATOR"`; narasi mulai di detik 0 dan
   mengisi ±80% durasi part.
 
+### 6b. Konsep blocking (sebelum rencana shot; ditambahkan 14 Des 2026 atas permintaan pengguna)
+Naskah diterjemahkan dulu jadi **rencana panggung per adegan**, disetujui pengguna sebagai gambar, baru kamera
+ditempatkan. Kamera menyesuaikan blocking, bukan sebaliknya (aturan "Blocking dulu, baru kamera" di bawah).
+
+**Aturan: langkah blocking per adegan (wajib sebelum kamera; keputusan pengguna 14 Des 2026).**
+Blocking = rancangan posisi dan gerak SEMUA aktor di satu adegan: dari mana masuk, berdiri di mana (marks), kapan
+jalan, duduk, menoleh, mengambil/menaruh properti, lalu keluar. Kamera diatur SETELAH blocking disetujui.
+Istilah: staging (cara adegan dipentaskan, termasuk hubungan aktor–ruang), mise-en-scène (semua yang tampak di
+frame: aktor, set, properti, cahaya, komposisi), marks (titik berhenti aktor di lantai), blocking rehearsal (latihan
+blocking sebelum syuting/render), action (deskripsi tindakan tokoh di naskah).
+- **Isi wajib tiap adegan** (dicatat di `blocking.json`, langkah 1 di bawah; satu blok per adegan, bukan per shot):
+  - `set`, `waktu`, `cahaya` (kunci tingkat atas; diabaikan skrip, untuk dibaca); **marks bernama** (contoh
+    `PAPAN_SETRIKA_BLK`, `KURSI_MBAH`, `PINTU`) = properti titik di `props`, dengan arah hadap di `face` tanda aktor.
+  - Tiap tokoh: `masuk` (dari mana, kapan) = tanda pertama di luar bingkai/pintu; urutan beat = tanda posisi
+    (`at` = jangkar waktu seperti di part.json: `line:3`, `word:5`, `line:3+12f`, atau frame), `pos` = koordinat mark
+    tujuan, aksi di `note`: jalan|duduk|berdiri|menoleh:<tokoh/benda> (= `face: {"to": ...}`)|ambil:<properti>|
+    taruh:<properti>|aktivitas:<setrika|menyapu|minum_teh|main_hp|...>; `keluar` = tanda terakhir ke luar bingkai/pintu.
+  - **Aktivitas latar:** tiap tokoh yang terlihat tapi tidak bicara HARUS sedang melakukan sesuatu yang masuk akal
+    untuk tokoh dan waktunya (tidak ada yang berdiri diam menghadap kamera = "orang presentasi").
+  - **Properti:** tiap properti yang dipegang/dipakai dicatat: pemilik, letak awal, siapa memindahkan, kapan (di
+    `note` tanda yang bersangkutan). Properti yang penting untuk cerita (HP Bapak, buku kas kedua) **diperkenalkan dulu
+    di frame sebelum dipakai**.
+- **Aturan staging** (satu rumusan; yang bertanda ✓ dicek otomatis oleh `scripts/blocking.py`, sisanya dicek Claude
+  di denah dan still):
+  - Lawan bicara saling hadap, dibuka ke kamera seperti huruf V (cheat ±0,4 rad; pembicara boleh ≤0,8 ke kamera).
+    ✓ skrip memberi WARN bila tidak saling hadap saat bicara.
+  - Jarak ngobrol **target 0,8–1 m**. ✓ skrip baru memberi WARN di luar 0,7–1,3 m, jadi 0,7–0,8 atau 1–1,3 m tetap
+    harus dibetulkan manual.
+  - Tidak ada tokoh/properti menembus dinding/perabot: dinding dan perabot dimasukkan sebagai persegi di `props`
+    (kotak batas set). ✓ tokoh di dalam properti dan tokoh bertabrakan (< 0,45 m).
+  - Tinggi kerja wajar (papan setrika, meja, kursi sesuai pinggul/duduk tokoh): dicek manual di still.
+  - Posisi akhir shot = posisi awal shot berikutnya: otomatis terpenuhi karena semua shot membaca satu blocking
+    (`stage()`), selama kode adegan tidak menggeser tokoh di luar data.
+  - Aturan 180° per adegan. ✓ `axis` + cek kamera di langkah 3.
+- **Blocking rehearsal:** setelah denah (langkah 2) disetujui, render kasar (skala 0,25, tanpa post) 3–4 still per
+  adegan dari sudut lebar, plus GIF denah bergerak (belum otomatis: susun dari still). Disetujui pengguna → baru kamera
+  per shot dibuat dari blocking (bukan sebaliknya). Kamera per shot memakai marks dan beat itu (target = tokoh/benda
+  yang aksi atau bicara), lalu `zona_cek.py`.
+
+**Data dan skrip:**
+1. Per part, tulis `episode/<part>.blocking.json` (format lengkap di docstring `scripts/blocking.py`; contoh
+   `episode/TES-V01-E01-P1.blocking.json` = adegan Warung):
+   - `props`: denah set dari atas (persegi `at` + `size` untuk meja/counter/rak/dinding, titik untuk benda yang
+     dilihat/ditunjuk dan untuk marks bernama).
+   - `actors`: per tokoh daftar **tanda posisi** (mark): `at` (frame tiba di tanda, boleh jangkar `line:N`/`after:N`
+     seperti `part.json`), `pos` [x, z] (ada = jalan dari `go` sampai `at`), `face` (yaw, `"walk"`, atau
+     `{"to": TOKOH/BENDA, "cheat": 0,4–0,8}` = hadap lawan bicara dibuka ke arah kamera), `lead` (kepala duluan),
+     `talks: true` (boleh bicara sambil jalan, mis. menyapa), `note` (aksi: menunjuk, duduk, ambil HP).
+   - `axis`: garis 180° per adegan, `pair` dua tokoh + `side` titik di sisi kamera. Ganti adegan/arah = entri baru.
+   - Satuan meter, koordinat dunia three.js (x kanan, z ke arah kamera), sama dengan kode set.
+   - `hold` di tanda: `{"HP": "R"}` = mulai tanda itu HP di tangan kanan; `{"HP": null}` = ditaruh. `room` (opsional)
+     = lantai di dalam dinding untuk kamera otomatis; properti boleh punya `h` (tinggi).
+   - **Cek kesinambungan (script supervisor, 14 Des 2026):** WARN kalau properti pindah tangan tanpa catatan
+     ("pindah tangan" di `note`), satu properti dipegang dua tokoh sekaligus, tokoh yang terlihat di dua shot berurutan
+     menoleh ke arah layar berlawanan tanpa berputar (eyeline flip), atau dua single yang saling bicara menatap ke
+     arah layar yang sama (eyeline mismatch). Insert di antaranya mereset pandangan.
+2. `python scripts/blocking.py episode/<part>.blocking.json` → `<part>.blocking.png` (denah tampak atas: tanda bernomor,
+   jalur jalan, arah hadap, garis 180°) + `<part>.blocking.plan.json`. Satu denah per adegan. **Tunjukkan denah ke
+   pengguna dan minta persetujuan sebelum menulis kamera.** Cek otomatis (WARN): kecepatan jalan 0,4–1,6 m/dtk, tokoh
+   bertabrakan (< 0,45 m), tokoh di dalam properti.
+3. Setelah `part.json` ditulis, `plan_part.py` otomatis memakai blocking yang ada di sebelahnya: `<part>.blocking.png`
+   jadi lembar kontak satu panel per shot (posisi tokoh di awal shot, kamera 9:16 garis penuh, 16:9 putus-putus,
+   merah = salah sisi) dan WARN untuk: kamera melewati garis 180° (insert `INS` dan shot `"free": true` dikecualikan),
+   jarak ngobrol di luar 0,7–1,3 m, tokoh tidak saling hadap saat bicara, bicara sambil jalan tanpa `talks`, kamera di
+   dalam properti. Manual: `python scripts/blocking.py <part>.blocking.json --plan <part>.plan.json`.
+4. Kode adegan: `stage(toy, BLOCK, "NAMA", f, { headMax })` dari `src/toy/blocking.ts` dipanggil sesudah `idle()` di
+   `pose(f)`; posisi, jalan, dan putar badan datang dari data. Kode adegan hanya menambah gestur (`point`, `sit`,
+   `reach`), kepala menunduk, wajah, dan mulut. `stage()` mengembalikan `{ walk, turn }` (progres 0–1) untuk gestur
+   yang ikut putaran badan. Terbukti sama persis dengan blocking tulisan tangan `Warung.tsx` (selisih 0 di 150 frame,
+   `scripts/blocking_ts_check.mjs`).
+
 ### 7. Rencana shot
 - Cut median ±2,5 dtk (21 cut/menit, rentang 18–27; hanya 3% shot > 6 dtk). Hook terang dengan wajah; jangan buka
   dengan malam gelap atau benda tanpa wajah. CU untuk reaksi, MS dialog, wide set, insert benda bertulisan, UI HP.
@@ -186,8 +260,16 @@ Satu part = puluhan shot; jangan menulis cut, kamera, subtitle, dan gerak mulut 
    dengan kelima fitur; adegan lama terbukti beda piksel 0). Pelajaran dari uji: `follow` dengan `truck` membuat tokoh
    yang berjalan menutupi lawan bicara; untuk tokoh masuk ke frame pakai pan saja (`amt` ±0,45). `rack` hanya terbaca
    kalau kedua titik fokus terlihat di frame (contoh: rak belakang → wajah, `cInf` ≥ 14).
-- Yang belum otomatis: posisi kamera tetap ditulis tangan/oleh Claude per shot (belum ada pembingkai otomatis dari
-  ukuran shot + tokoh), dan blocking tokoh masih kode per adegan (prioritas 3: pustaka tokoh/set + siklus jalan).
+- **Kamera otomatis dari blocking (14 Des 2026):** shot dengan `"frame": {"who": "SUMI", "over": "TEGAR"}` (tanpa
+  angka kamera) ditempatkan oleh `plan_part.py` dari `<part>.blocking.json`: jarak dan tinggi per format persis tabel
+  `ShotSizes.tsx` (span di bidang wajah, lensa 35°, kamera datar setinggi pusat ukuran shot), arah = dari sisi `over`
+  (tiga-perempat, `az` 25°) atau dari depan tokoh (`az` 20°), atau untuk `who` berupa daftar (two-shot/grup) dari sisi
+  kamera garis 180° dan cukup lebar untuk semua. Lalu dicoba geser sampai 60° supaya kamera di luar kotak properti, di
+  dalam `room` [x0, x1, z0, z1] (kalau ada; ruangan sempit melebarkan lensa 45→65°), di sisi garis 180°, dan tidak
+  ada tokoh lain di garis pandang. Opsi: `az`, `el`, `eye` (anak ±0,8), `fov`, `at` (frame acuan, default awal
+  shot). Angka di `cam` tetap boleh ditulis dan menimpa per kolom (mis. hanya `fov`). Insert (`INS`) tetap manual.
+  Hasil uji Warung: MCU otomatis = posisi tulisan tangan (selisih ±3 cm); WS otomatis memperlihatkan kedua wajah.
+  Contoh: `episode/TES-AUTO.part.json` + `.blocking.json`. Gestur (menunjuk, duduk) masih kode per adegan.
 
 **Blocking dulu, baru kamera (staging realistis, keputusan pengguna 9 Des 2026).** Posisi, jarak, arah hadap, dan
 gerak tokoh harus masuk akal di dunia nyata; kamera yang menyesuaikan, bukan tokoh yang disusun demi kamera.
@@ -232,6 +314,9 @@ repo Google Fonts) sudah ikut di template.
 | `src/toy/Handover.tsx` | contoh adegan dua orang: 9:16 cara C (3 shot) + 16:9 "cermin" (`HandoverC`, `HandoverCWide`) |
 | `src/toy/part.ts` | pembaca plan: `camFromPlan` (push-in / glide / kunci / follow / punch / rack per format), `lightFromPlan`, `mouthFromPlan`, `shotAt` |
 | `scripts/words.py`, `scripts/plan_part.py`, `episode/CONTOH.part.json` | rencana shot berbasis data (langkah 7); keduanya punya `--selftest` |
+| `scripts/blocking.py`, `src/toy/blocking.ts`, `episode/TES-V01-E01-P1.blocking.json` | konsep blocking (langkah 6b): denah tampak atas + cek staging, 180°, eyeline, properti di tangan; `frame_cam` (kamera otomatis); `stage()` untuk `pose(f)`; `--selftest` |
+| `scripts/animatic.py` | animatic bersuara dengan label shot (langkah 9.0) |
+| `scripts/char_sheet.py` + komposisi `CharSheet` (`Preview.tsx`) | lembar tokoh: 4 sudut + 12 ekspresi (langkah 2) |
 | `src/toy/lights.ts` | preset cahaya `siang`, `sore`, `malam`, `bohlam`, `neon`: satu rig tetap (matahari/bulan ber-bayangan, langit, pengisi, satu lampu tanpa bayangan); `rig.set(p)` atau `rig.set(a, b, t)` untuk transisi; `override` per set; `gradeFor(p)` memilih grade siang/malam |
 | `src/toy/motion.ts` | gerak tokoh sebagai fungsi nomor frame: `walk` (+ `footfalls` untuk SFX langkah; `knees: true` = lutut menekuk saat melangkah), `turn` (kepala duluan), `point`, `sit` (betis menggantung), `squat` (jongkok), `kneel` (berlutut), `bend` (membungkuk), `nod`, `yawTo`, **`reach`** (IK lengan: tangan ke titik dunia **tanpa menembus kepala/badan**; mengembalikan `{ gap, inside }`, gap > 0,02 m = tidak sampai) + **`touchPoint`** (titik target untuk menyentuh permukaan tubuh) |
 | `src/toy/props.ts` | `useGlb(path)` (muat `.glb` sekali, render menunggu) + `placeProp(src, {at, rotY, height, recolor})` (klon dengan material sendiri, berdiri di lantai) |
@@ -261,8 +346,14 @@ repo Google Fonts) sudah ikut di template.
   (`sit`, `squat`, `kneel`, `walk` dengan `knees`) dipanggil sesudah `idle()`.
 - Komposisi per part (`<SERI>-V01-E02-P1`, 1080×1920) dan satu `-W` per episode (1920×1080, tanpa bagian yang dibuang).
 - **Karakter:** grup three.js dari `RoundedBoxGeometry`, ±2,4 kepala, tangan mitten, wajah `CanvasTexture` di layer
-  NOINK, kedip 4 frame tiap 2–5 dtk, napas/goyang kecil. Yang belum ada (tambah saat dibutuhkan): rambut panjang/
-  kuncir/botak, kemeja/seragam/jaket/sarung, celana panjang/rok/sepatu, jilbab/peci/topi/kacamata/kumis, hewan.
+  NOINK, kedip 4 frame tiap 2–5 dtk, napas/goyang kecil. **Pustaka kostum (`ToySpec`, 14 Des 2026; semua opsional,
+  spesifikasi lama tetap identik):** `hair` spiky/rollers/bun/bowl/**ponytail/long/bald**; `headwear` {kind
+  `hijab`|`peci`|`cap`, color} (jilbab menutup rambut, membulat di sekitar wajah, menjuntai di bahu); `glasses`
+  {kind `round`|`square`}; `face` {`mustache`, `beard` (warna), `wrinkles`, `mole` [x, y] px kanvas 512} digambar di
+  atas semua ekspresi; `pants` (celana panjang warna `bottom`); `skirt: "long"` (rok/sarung sampai mata kaki; kaki
+  berayun di dalamnya); `sleeves: "long"`; `collar` (kerah + kancing kemeja/seragam); `build` `slim`|`stout`; `scale`
+  (anak ±0,8; mata lalu di ±0,8 m, isi `eye` di kamera otomatis). Diuji di lembar tokoh (ibu berjilbab rok panjang,
+  bapak botak berkacamata berkumis berkemeja celana panjang). Belum ada: jaket, sepatu tertutup, hewan.
 - **Set:** ruangan dari box, tekstur Canvas2D, perabot primitif atau Kenney CC0 (diwarnai ulang), dibangun **lebih
   lebar dari bingkai 9:16**.
 - **Post:** InkPass `{ color "#4d3d2e", strength 0.9, widthNear 3.6, widthFar 2.6, distNear 1, distFar 10, depthLo .004, depthHi
@@ -276,6 +367,13 @@ repo Google Fonts) sudah ikut di template.
   BERSAMBUNG, UI HP, tulisan di properti) harus di zona hijau/ungu dan di atas garis subtitle.
 
 ### 9. Cek tampilan
+0. **Animatic (gladi kotor, 14 Des 2026):** setelah rencana shot dan mix ada, sebelum render malam:
+   `python scripts/animatic.py <KOMPOSISI> episode/<part>.plan.json out/audio/<part>/mix.wav` →
+   `out/animatic/<KOMPOSISI>.animatic.mp4` (540×960, suara asli, subtitle, label "shot 12 MCU f1234" di pojok).
+   Hanya tiap frame ke-3 yang dirender lalu ditahan 3 frame (gerak patah-patah, cut dan dialog tetap tepat frame):
+   ±2,8× lebih cepat dari render akhir (diukur: 150 frame 73 dtk vs 211 dtk; Part 84 dtk ±20 menit). Resolusi kecil
+   TIDAK mempercepat (±1,4 dtk/frame di skala 0,25, 0,5, maupun 1), jadi yang dihemat adalah jumlah frame (`--nth`).
+   Kirim ke pengguna untuk menilai ritme, waktu lelucon, dan blocking; catatan per shot memakai nomor di label.
 1. Still skala 0.5 (`scripts/stills.mjs`); side-by-side `python scripts/sbs_sheet.py out.jpg --ours a.jpg --ref r.jpg`
    dengan frame referensi (atau gambar referensi pengguna).
 2. Ukur dengan `scripts/measure.py`: warna dibandingkan dengan **target palet di `BIBLE.md`**, cut dan gerak kamera
@@ -389,6 +487,11 @@ repo Google Fonts) sudah ikut di template.
 - Contoh jadwal bertanggal: `D:\Belajar\jadwal_render_upload_vol1.xlsx`.
 
 ## Status dan yang belum dibuat (8 Des 2026, diperbarui 10 Des 2026)
+- **14 Des 2026:** animatic (`animatic.py`), kamera otomatis dari blocking (`"frame"`), pustaka kostum + lembar tokoh
+  (`char_sheet.py`), cek kesinambungan (eyeline, properti di tangan). Semua selftest lolos, `tsc` lolos; uji render:
+  lembar tokoh 2 spesifikasi, kamera otomatis WS + MCU (Warung) dibandingkan dengan manual, animatic 150 frame.
+  Belum diuji di part utuh. Temuan: biaya render ±1,4 dtk/frame tidak bergantung resolusi maupun `--concurrency`
+  (2/4/6 sama) → hambatannya bukan piksel; belum diselidiki.
 - **10–11 Des 2026 (malam):** 5 fitur kamera + getar (`shake`) di `part.ts`/`plan_part.py`, adegan lama beda piksel 0;
   adegan demo `TES-LEDAKAN` (panci presto meledak: getar, kilat, lampu berkedip lalu mati, asap partikel, suara dari
   earshot tanpa kredit ElevenLabs, `mix_toy.py` kini bisa adegan tanpa dialog); kartu `Tamat`/`Bumper` +

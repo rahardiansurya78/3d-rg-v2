@@ -9,7 +9,7 @@ import { NightTest, NIGHT_FRAMES } from "./toy/Night";
 import { Tamat, Bumper, TAMAT_FRAMES, BUMPER_FRAMES } from "./toy/Volume";
 import type { Plan } from "./toy/part";
 import TES_KAMERA from "../episode/TES-KAMERA.plan.json";
-import { LightPreview, LIGHT_ORDER, TexturePreview, ActionPreview, ACTIONS, ExprPreview, EXPRS, ElbowPreview, ELBOW_TESTS, PhonePreview, PHONE_TESTS } from "./toy/Preview";
+import { LightPreview, LIGHT_ORDER, TexturePreview, ActionPreview, ACTIONS, ExprPreview, EXPRS, ElbowPreview, ELBOW_TESTS, PhonePreview, PHONE_TESTS, CharSheet, CHAR_FRAMES } from "./toy/Preview";
 
 export const Root: React.FC = () => (
   <>
@@ -44,6 +44,8 @@ export const Root: React.FC = () => (
     <Composition id="ActionPreview" component={ActionPreview} durationInFrames={ACTIONS.length} fps={30} width={1080} height={1350} />
     <Composition id="ExprPreview" component={ExprPreview} durationInFrames={EXPRS.length} fps={30} width={800} height={800} />
     <Composition id="ElbowPreview" component={ElbowPreview} durationInFrames={ELBOW_TESTS.length} fps={30} width={800} height={800} />
+    {/* lembar tokoh: props {"who": "<CAST name>"} or {"spec": {...}}; tiled by scripts/char_sheet.py */}
+    <Composition id="CharSheet" component={CharSheet} durationInFrames={CHAR_FRAMES} fps={30} width={720} height={900} />
     <Composition id="PhonePreview" component={PhonePreview} durationInFrames={PHONE_TESTS.length} fps={30} width={800} height={1000} />
   </>
 );
