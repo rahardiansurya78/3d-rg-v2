@@ -123,6 +123,19 @@ di depan, render setiap malam 23.00 lewat antrean otomatis.
   kalimat sesudah hook ulang harus nyambung langsung dengan akhir part sebelumnya.
 - Setelah episode selesai, perbarui `STORY_LEDGER.md` (benih, gag, perubahan tokoh, frasa yang sudah dipakai).
 
+### 5b. Pemeriksa naskah (script doctor; 14 Des 2026, wajib sebelum naskah ditunjukkan ke pengguna)
+Penulis yang menilai naskahnya sendiri tidak melihat kekurangannya. Dua bagian (rincian `references/script_doctor.md`):
+1. **Ukur:** `python scripts/naskah_cek.py naskah/V01/<SERI>-V01-E0N.md` → durasi bicara (123 kata/menit), kalimat
+   median, fragmen, porsi dialog, 3 detik pertama (ada angka/jam/uang?), baris > 14 kata, kolom Gambar kosong, kartu
+   `[BUANG DI EPISODE]`, rumus judul, dan kata yang hanya ada di twist (bukan di premis/petunjuk/aturan) tapi muncul
+   di Part 1, judul, caption, atau komentar sematan. `SALAH` dibetulkan dulu (keluar 1).
+2. **Juri:** satu subagen **baru** (`general-purpose`, bukan fork) per episode dengan prompt dan daftar cek 9 butir
+   di `script_doctor.md`: hook 3 detik, taruhan + tenggat, lucu (≥4 per Part), logika dan petunjuk, twist bocor,
+   akhir Part, enak diucapkan suara AI, bisa difilmkan dengan skill ini, kesinambungan + keaslian. Nilai 1–5 dengan
+   kutipan dan baris pengganti siap pakai; verdik LOLOS/REVISI.
+3. Terapkan perbaikan, ukur lagi, paling banyak satu putaran juri lagi; tunjukkan verdik + nilai + naskah revisi ke
+   pengguna. Pengguna yang memutuskan; saran yang ditolak dicatat di `STORY_LEDGER.md`. Baru setelah disetujui: suara.
+
 ### 6. Suara (ElevenLabs lewat connector claude.ai; diuji 10 Des 2026)
 **Keputusan pengguna (10 Des 2026): pola B = gabungan.** ElevenLabs membuat bahan (suara, musik, SFX nyata);
 kode meramu (`mix_toy.py` + `dsp.py`). Bukan `cartoon-3d-short` saja (tidak ada suara, musik/SFX ditulis ulang tiap
@@ -316,6 +329,7 @@ repo Google Fonts) sudah ikut di template.
 | `scripts/words.py`, `scripts/plan_part.py`, `episode/CONTOH.part.json` | rencana shot berbasis data (langkah 7); keduanya punya `--selftest` |
 | `scripts/blocking.py`, `src/toy/blocking.ts`, `episode/TES-V01-E01-P1.blocking.json` | konsep blocking (langkah 6b): denah tampak atas + cek staging, 180°, eyeline, properti di tangan; `frame_cam` (kamera otomatis); `stage()` untuk `pose(f)`; `--selftest` |
 | `scripts/animatic.py` | animatic bersuara dengan label shot (langkah 9.0) |
+| `scripts/naskah_cek.py` + `references/script_doctor.md` | pemeriksa naskah (langkah 5b): ukuran otomatis + juri bermata segar dengan daftar cek 9 butir; `--selftest` |
 | `scripts/char_sheet.py` + komposisi `CharSheet` (`Preview.tsx`) | lembar tokoh: 4 sudut + 12 ekspresi (langkah 2) |
 | `src/toy/lights.ts` | preset cahaya `siang`, `sore`, `malam`, `bohlam`, `neon`: satu rig tetap (matahari/bulan ber-bayangan, langit, pengisi, satu lampu tanpa bayangan); `rig.set(p)` atau `rig.set(a, b, t)` untuk transisi; `override` per set; `gradeFor(p)` memilih grade siang/malam |
 | `src/toy/motion.ts` | gerak tokoh sebagai fungsi nomor frame: `walk` (+ `footfalls` untuk SFX langkah; `knees: true` = lutut menekuk saat melangkah), `turn` (kepala duluan), `point`, `sit` (betis menggantung), `squat` (jongkok), `kneel` (berlutut), `bend` (membungkuk), `nod`, `yawTo`, **`reach`** (IK lengan: tangan ke titik dunia **tanpa menembus kepala/badan**; mengembalikan `{ gap, inside }`, gap > 0,02 m = tidak sampai) + **`touchPoint`** (titik target untuk menyentuh permukaan tubuh) |

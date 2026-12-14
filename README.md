@@ -20,6 +20,9 @@ Versi kedua dari [3d-animation-rg](https://github.com/rahardiansurya78/3d-animat
 - **Kamera otomatis** dari blocking: tulis `"frame": {"who": "SUMI", "over": "TEGAR"}`, posisi kamera dihitung dari
   ukuran shot, garis 180°, dinding, perabot, dan tokoh lain yang menghalangi.
 - **Cek kesinambungan**: arah pandang antar cut (eyeline) dan barang di tangan (kiri/kanan, satu pemegang).
+- **Pemeriksa naskah (script doctor)**: `naskah_cek.py` mengukur durasi, ritme kalimat, hook 3 detik, judul, dan
+  kata twist yang bocor; lalu juri bermata segar menilai 9 butir (hook, lucu, logika, twist, akhir part, dan lain-lain)
+  dengan baris pengganti siap pakai.
 - **Animatic**: video kasar bersuara dengan label shot, ±2,8× lebih cepat dari render akhir, untuk menilai ritme sebelum
   render malam.
 - **Pustaka kostum + lembar tokoh**: jilbab, peci, topi, kacamata, kumis/jenggot, kerut, tahi lalat, botak, kuncir,
@@ -32,7 +35,7 @@ Versi kedua dari [3d-animation-rg](https://github.com/rahardiansurya78/3d-animat
 ## Alur singkat
 1. Rencana cerita N bulan: dunia, `BIBLE.md`, `RENCANA.md`, `STORY_LEDGER.md`
 2. Gaya tokoh dan set, lalu palet warna, lalu jadwal aset
-3. Naskah per pekan, suara, konsep blocking (denah disetujui), rencana shot (kamera otomatis), build, animatic, cek
+3. Naskah per pekan, pemeriksa naskah, suara, konsep blocking (denah disetujui), rencana shot (kamera otomatis), build, animatic, cek
    tampilan, SFX dan musik
 4. Render malam otomatis, lalu gabung ke **Part** (TikTok 9:16) → **Episode** (YouTube 9:16) → **Volume** mingguan
    (16:9)
@@ -41,7 +44,7 @@ Versi kedua dari [3d-animation-rg](https://github.com/rahardiansurya78/3d-animat
 | Path | Isi |
 |---|---|
 | `SKILL.md` | Alur lengkap 0–12, titik masuk, aturan, pelajaran, dan jebakan |
-| `references/` | Style bible, produksi dan distribusi, template serial, catatan three.js, zona aman 9:16, angka terukur |
+| `references/` | Style bible, produksi dan distribusi, template serial, rubrik pemeriksa naskah, catatan three.js, zona aman 9:16, angka terukur |
 | `scripts/` | Alat ukur per frame, lembar berdampingan, QA, cek zona aman |
 | `templates/toy-short/` | Proyek Remotion siap salin: tokoh, set dapur, tinta, blur, grade, subtitle, 9:16 + 16:9, antrean render, penggabung Episode dan Volume |
 
